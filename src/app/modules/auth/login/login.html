@@ -1,0 +1,22 @@
+<div class="login-container">
+  <h2>ExportPlus - Login</h2>
+
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <label>Email:</label>
+    <input type="email" formControlName="email" placeholder="Digite seu email" />
+
+    <label>Senha:</label>
+    <input type="password" formControlName="password" placeholder="Digite sua senha" />
+
+    <button type="submit" [disabled]="form.invalid">Entrar</button>
+  </form>
+
+  <p class="register-link">
+    Não tem uma conta?
+    <a routerLink="/auth/register">Cadastre-se</a>
+  </p>
+
+  @if (errorMessage) {
+  <p class="error">{{ errorMessage }}</p>
+  }
+</div>

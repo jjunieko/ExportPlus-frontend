@@ -1,0 +1,47 @@
+<app-navbar></app-navbar>
+
+<div class="dashboard">
+  <div class="dashboard-header">
+    <h1>Bem-vindo, {{ (user?.nome || '').split(' ')[0] }}</h1>
+
+    <div class="header-actions">
+      <button (click)="toggleEdit()" *ngIf="!editMode">Editar</button>
+      <button (click)="salvar()" *ngIf="editMode">Salvar</button>
+      <button (click)="cancelar()" *ngIf="editMode" class="cancel">Cancelar</button>
+    </div>
+  </div>
+
+  <div class="dashboard-card" *ngIf="user">
+    <h2>Informações do Usuário</h2>
+
+    <div class="info">
+      @for (field of userFields; track field.key) {
+      <div class="field-row">
+        <strong>{{ field.label }}:</strong>
+
+        @if (editMode && field.key !== 'cpf') {
+          <input
+          [(ngModel)]="editedUser[field.key]"
+          type="text"
+          [pattern]="getPattern(field.key) || ''"
+          [required]="isRequired(field.key)"
+          name="{{field.key}}" 
+          [placeholder]="'Digite ' + field.label.toLowerCase()"
+          #ctrl="ngModel"
+        />
+        
+        <span class="error" *ngIf="ctrl.invalid && ctrl.touched">
+          {{ getErrorMessage(field.key) }}
+        </span>
+        } @else {
+        <span>{{ user[field.key] }}</span>
+        }
+      </div>
+      }
+    </div>
+
+  </div>
+
+  <app-contact *ngIf="mostrarContato"></app-contact>
+  <app-footer></app-footer>
+</div>

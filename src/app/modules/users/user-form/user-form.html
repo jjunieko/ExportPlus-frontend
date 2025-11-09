@@ -1,0 +1,35 @@
+<div class="user-form">
+    <h2>Cadastro de Usuário</h2>
+  
+    <form [formGroup]="form" (ngSubmit)="save()">
+      <label>Nome:</label>
+      <input formControlName="name" />
+  
+      <label>CPF:</label>
+      <input formControlName="cpf" />
+  
+      <label>Email:</label>
+      <input formControlName="email" />
+  
+      <label>Telefone:</label>
+      <input formControlName="phone" />
+  
+      <h3>Endereços</h3>
+      <div formArrayName="addresses">
+        <div
+          *ngFor="let addr of addresses.controls; let i = index; trackBy: trackByIndex"
+          [formGroupName]="i"
+        >
+          <input formControlName="street" placeholder="Rua" />
+          <input formControlName="city" placeholder="Cidade" />
+          <input formControlName="state" placeholder="Estado" />
+          <input formControlName="zip" placeholder="CEP" />
+          <button type="button" (click)="removeAddress(i)">Remover</button>
+        </div>
+      </div>
+  
+      <button type="button" (click)="addAddress()">+ Adicionar Endereço</button>
+      <button type="submit" [disabled]="form.invalid">Salvar</button>
+    </form>
+  </div>
+  

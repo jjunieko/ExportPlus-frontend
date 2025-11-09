@@ -1,0 +1,122 @@
+<div class="register-container">
+    <h1>Registrar Usuário</h1>
+
+    <form #form="ngForm" (ngSubmit)="onSubmit(form)">
+        <div class="form-group">
+            <label>Nome completo</label>
+            <input type="text" name="nome" [(ngModel)]="user.nome" required minlength="4" pattern="^[A-Za-zÀ-ÿ\s]+$"
+                #nome="ngModel" />
+            <small *ngIf="nome.touched && nome.errors?.['required']">
+                Nome é obrigatório.
+            </small>
+            <small *ngIf="nome.touched && nome.errors?.['minlength']">
+                Nome deve ter pelo menos 4 caracteres.
+            </small>
+            <small *ngIf="nome.touched && nome.errors?.['pattern']">
+                Use apenas letras e espaços.
+            </small>
+        </div>
+
+        <div class="form-group">
+            <label>CPF</label>
+            <input type="text" name="cpf" [(ngModel)]="user.cpf" required maxlength="11" (input)="onCpfInput($event)"
+                #cpf="ngModel" />
+            <small *ngIf="cpf.invalid && cpf.touched">
+                CPF deve conter 11 dígitos.
+            </small>
+        </div>
+
+        <div class="form-group">
+            <label>E-mail</label>
+            <input type="email" name="email" [(ngModel)]="user.email" required email #email="ngModel" />
+            <small *ngIf="email.invalid && email.touched">
+                E-mail inválido
+            </small>
+        </div>
+
+        <div class="form-group">
+            <label>Telefone</label>
+            <input type="text" name="telefone" maxlength="15" [(ngModel)]="user.telefone" required
+                (input)="onPhoneInput($event)" #telefone="ngModel" />
+            <small *ngIf="telefone.touched && telefone.invalid">
+                Informe um telefone (10 ou 11 dígitos).
+            </small>
+        </div>
+
+        <div class="form-group">
+            <label>Senha</label>
+            <input type="password" name="password" [(ngModel)]="user.password" required minlength="8"
+                #password="ngModel" />
+            <small *ngIf="password.invalid && password.touched">
+                A senha deve ter ao menos 8 caracteres, com maiúscula, minúscula e símbolo.
+            </small>
+        </div>
+
+        <fieldset class="address-block">
+            <legend>Endereços</legend>
+
+            <div *ngFor="let addr of user.addresses; let i = index" class="address-item">
+                <h4>Endereço {{ i + 1 }}</h4>
+
+                <div class="form-group">
+                    <label>Rua</label>
+                    <input type="text" [(ngModel)]="addr.street" name="street{{ i }}" required />
+                </div>
+
+                <div class="form-group">
+                    <label>Cidade</label>
+                    <input type="text" [(ngModel)]="addr.city" name="city{{ i }}" required />
+                </div>
+
+                <div class="form-group">
+                    <label>Estado</label>
+                    <input type="text" [(ngModel)]="addr.state" name="state{{ i }}" required />
+                </div>
+
+                <div class="form-group">
+                    <label>Número</label>
+                    <input type="text" [(ngModel)]="addr.numero" name="numero{{ i }}" required />
+                </div>
+
+                <div class="form-group">
+                    <label>Bairro</label>
+                    <input type="text" [(ngModel)]="addr.bairro" name="bairro{{ i }}" required />
+                </div>
+
+                <div class="form-group">
+                    <label>Complemento</label>
+                    <input type="text" [(ngModel)]="addr.complemento" name="complemento{{ i }}" />
+                </div>
+
+
+                <div class="form-group">
+                    <label>CEP</label>
+                    <input type="text" [(ngModel)]="addr.zip" name="zip{{ i }}" maxlength="8" required
+                        (input)="onZipInput($event, i)" />
+                    <small *ngIf="form.submitted && !addr.zip">
+                        CEP obrigatório (8 números).
+                    </small>
+                </div>
+
+                <button type="button" class="remove-btn" (click)="removeAddress(i)" *ngIf="user.addresses.length > 1">
+                    Remover Endereço
+                </button>
+            </div>
+
+            <button type="button" class="add-btn" (click)="addAddress()">
+                + Adicionar Endereço
+            </button>
+        </fieldset>
+
+        <button type="submit" [disabled]="isSubmitting">
+            {{ isSubmitting ? 'Registrando...' : 'Registrar' }}
+        </button>
+
+        <p class="message" [ngClass]="{
+          error: message.includes('Erro'),
+          success: message.includes('sucesso')
+        }">
+            {{ message }}
+        </p>
+    </form>
+</div>

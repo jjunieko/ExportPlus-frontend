@@ -1,0 +1,47 @@
+.login-container {
+    width: 320px;
+    margin: 80px auto;
+    padding: 24px;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  
+    h2 { text-align: center; margin-bottom: 20px; }
+  
+    form {
+      display: flex; flex-direction: column;
+      label { margin-top: 10px; font-weight: bold; }
+      input {
+        padding: 8px; margin-top: 5px;
+        border: 1px solid #ccc; border-radius: 5px;
+      }
+      button {
+        margin-top: 20px;
+        padding: 10px;
+        background: #0066cc;
+        color: white; border: none; border-radius: 6px;
+        cursor: pointer;
+        &:disabled { background: #aaa; }
+      }
+    }
+    .error { color: red; margin-top: 10px; text-align: center; }
+  }
+
+  .register-link {
+    margin-top: 1rem;
+    text-align: center;
+    font-size: 0.95rem;
+  
+    a {
+      color: #1a237e;
+      font-weight: 600;
+      text-decoration: none;
+      transition: 0.2s;
+  
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+  
+  
